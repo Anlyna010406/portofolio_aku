@@ -81,7 +81,7 @@ Semua isi dan tautan tetap bisa dipakai tanpa memainkan satu pun, termasuk lewat
 - **Alat, pengalaman, organisasi, sertifikat:** `lib/profile.ts`. Benang 3D memuat paling banyak 16 pengalaman (`BEADS` di `lib/thread.ts`).
 - **Email, LinkedIn, judul tab, deskripsi, alamat PDF, menu:** `lib/site.ts`.
 - **Teks hero, Tentang, dan Kontak:** langsung di komponennya.
-- **Foto:** `annisa2.jpeg` dipakai di Tentang. `annisa.png` adalah figur yang sama dengan latar transparan untuk hero (519 × 667 px). Kalau figurnya diganti, sesuaikan `clip-path` di `.hero-figure img` dan `POSE` di `lib/sky.ts`, karena keduanya mengikuti bentuk badannya.
+- **Foto:** `annisa.png` dipakai di Tentang. `annisa2.jpeg` adalah figur yang sama dengan latar transparan untuk hero (519 × 667 px). Kalau figurnya diganti, sesuaikan `clip-path` di `.hero-figure img` dan `POSE` di `lib/sky.ts`, karena keduanya mengikuti bentuk badannya.
 - **Gambar preview:** `app/opengraph-image.jpg` (1200 × 630 px) adalah tangkapan hero. Perbarui kalau heronya berubah (buka `/#home` supaya tanpa pembuka).
 - **Tempat dan waktu langit:** sudah dihitung ke dalam `bintang.bin` dan gambar `bima-sakti*.webp`, jadi tidak bisa diganti dari kode saja.
 
