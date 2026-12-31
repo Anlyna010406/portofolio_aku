@@ -12,9 +12,6 @@ export function Work() {
             <span className="when-live">, atau putar dulu planetnya</span>.
           </p>
         </ProjectBrowser>
-        <p className="work-note">
-          Planetnya ilustrasi dari tema tiap proyek, bukan tampilan produknya.
-        </p>
       </div>
     </section>
   );
