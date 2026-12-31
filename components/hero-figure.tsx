@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { floatOn, hover, leap } from "@/lib/hover";
 import { ambient, halt, isPlaying, lean, onPlaying, run, wakeUp } from "@/lib/motion";
-import cutout from "@/public/assets/annisa2.jpeg";
+import cutout from "@/public/assets/annisa";
 
 /** Annisa melayang di depan Bima Sakti: naik turun pelan, sedikit menoleh ke arah kursor, dan melompat kecil
     kalau diketuk. */
@@ -65,7 +65,7 @@ export function HeroFigure() {
   }, []);
 
   return (
-    <div className="hero-figure" style={{ translate: "48px 0" }}>
+    <div className="hero-figure">
       <div ref={box} className="hero-float">
         <Image
           src={cutout}
