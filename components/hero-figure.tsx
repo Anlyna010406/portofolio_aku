@@ -65,7 +65,7 @@ export function HeroFigure() {
   }, []);
 
   return (
-    <div className="hero-figure">
+    <div className="hero-figure" style={{ translate: "48px 0" }}>
       <div ref={box} className="hero-float">
         <Image
           src={cutout}

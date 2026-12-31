@@ -1562,7 +1562,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 30%;
 }
 /* Relief di sekitar hurufnya diredam, sama seperti bintang di sekitar tulisan lain. */
 .about-text > h2 {
