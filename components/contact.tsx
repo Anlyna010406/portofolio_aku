@@ -39,11 +39,6 @@ export function Contact() {
                 Unduh CV (PDF)
               </a>
             </li>
-            <li>
-              <a className="text-link" href={PORTFOLIO_PATH} download>
-                Unduh portofolio (PDF)
-              </a>
-            </li>
           </ul>
         </div>
         <VenusRose />
