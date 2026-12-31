@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { floatOn, hover, leap } from "@/lib/hover";
 import { ambient, halt, isPlaying, lean, onPlaying, run, wakeUp } from "@/lib/motion";
-import cutout from "@/public/assets/annisa2.jpeg";
+import cutout from "@/public/assets/annisa2.png";
 
 /** Annisa melayang di depan Bima Sakti: naik turun pelan, sedikit menoleh ke arah kursor, dan melompat kecil
     kalau diketuk. */
