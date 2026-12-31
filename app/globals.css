@@ -1,0 +1,2183 @@
+/* Langit dari serat, bendanya dari kaca. Halaman turun dari Bima Sakti ke permukaan Bulan, lalu ke fajar.
+   Lihat "Arah desain" di README.md. */
+:root {
+  --night-deep: #131b3f;
+  --night: #1a2550;
+  --night-soft: #263163;
+  --chalk: #fdf1ec;
+  --chalk-soft: #c9cbe3;
+  --rose: #f7b9cb;
+  --denim: #a3c4e8;
+  --bougainvillea: #cf1f63;
+  --bougainvillea-dark: #a8154c;
+  --pearl: #f8ebe6;
+  --ink: #1d2149;
+  --ink-soft: #594a70;
+
+  --display: var(--font-kalnia), "Bodoni MT", Didot, serif;
+  --sans: var(--font-jost), "Century Gothic", Futura, system-ui, sans-serif;
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --page: 1320px;
+  --stars: url("/assets/langit/bintang.webp");
+
+  --lg-font: var(--sans);
+  --lg-fg: var(--chalk);
+  --lg-fg-muted: var(--chalk-soft);
+  --lg-track-active: var(--chalk);
+  --lg-ring: var(--rose);
+  --lg-fill: rgb(38 49 99 / 0.5);
+  --lg-blur: 4px;
+  --lg-saturate: 1.6;
+  --lg-brightness: 1.04;
+  --lg-shadow: 0 12px 34px rgb(8 12 36 / 0.34), 0 1px 3px rgb(8 12 36 / 0.3);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--chalk);
+  font: 400 18px/1.6 var(--sans);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+canvas {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}
+h2 {
+  font: 300 clamp(36px, 5vw, 72px) / 1.12 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--bougainvillea);
+  color: #fff;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.section {
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+/* Seperti tulisan di peta bintang: bintang di sekitar hurufnya disingkirkan, supaya tidak terbaca
+   sebagai titik atau koma. */
+.hero-copy > p,
+.work-head :is(h2, p),
+.project-text,
+.work-note,
+.journey,
+.contact-text > :is(h2, p, .contact-email) {
+  text-shadow:
+    0 0 3px var(--night),
+    0 0 6px var(--night),
+    0 0 9px var(--night);
+}
+
+/* Langit hidup: satu kanvas diam di belakang halaman, digambar lib/sky.ts. Begitu menyala, latar diam tiap
+   bagian minggir dan yang terlihat adalah langit yang sama, hanya saja bergerak. */
+
+.sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-sky] .sky {
+  visibility: visible;
+}
+#page {
+  position: relative;
+}
+.hero-sky,
+.contact-dawn,
+.about-ground,
+.about-dusk {
+  transition:
+    opacity 0.9s,
+    visibility 0.9s;
+}
+[data-sky] :is(.hero, .work, .about, .journey, .contact) {
+  background: none;
+}
+/* Tidak cukup dibuat bening: yang bening masih ikut dilukis browser. */
+[data-sky] :is(.hero-sky, .contact-dawn),
+.about[data-live] :is(.about-ground, .about-dusk) {
+  opacity: 0;
+  visibility: hidden;
+}
+/* Nama rasi di dekat kursor atau jari. Letak dan kejelasannya digerakkan lib/sky.ts. */
+.sky-sign {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  max-width: min(364px, 100vw - 28px);
+  padding: 10px 16px 11px;
+  border-radius: 16px;
+  background: var(--night-deep);
+  opacity: 0;
+  pointer-events: none;
+}
+.sky-sign strong {
+  display: block;
+  font: 400 21px/1.25 var(--display);
+}
+.sky-sign span {
+  color: var(--chalk-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Tombol dan tautan */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 26px;
+  background: var(--bougainvillea);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.button:hover {
+  background: var(--bougainvillea-dark);
+}
+.button:focus-visible {
+  border-radius: 26px;
+}
+.button-light {
+  background: var(--chalk);
+  color: var(--ink);
+}
+.button-light:hover {
+  background: var(--rose);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Dua panah bertumpuk (components/icons.tsx): yang di atas turun menggantikan yang terlihat. */
+.arrow {
+  flex: none;
+  width: 12px;
+  height: 14px;
+  overflow: clip;
+}
+.arrow svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  translate: 0 -100%;
+  transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  a:hover .arrow svg {
+    translate: 0 0;
+  }
+}
+/* Geseran yang dimulai di atas tombol kaca tetap menggulir halamannya. */
+.lg-glass.lg-button {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Navigasi: kapsul kaca dari @zakisheriff/liquid-glass (components/site-header.tsx). Selebar isi halaman di
+   paling atas, lalu mengetat begitu halamannya digulir. */
+
+.scroll-progress {
+  position: fixed;
+  z-index: 21;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rose), #e4588f 60%, var(--bougainvillea));
+  transform-origin: left;
+  scale: 0 1;
+}
+.site-header {
+  --nav-ease: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  padding-top: 20px;
+  pointer-events: none;
+  transition: padding var(--nav-ease);
+}
+.site-header.is-scrolled {
+  padding-top: 10px;
+}
+/* Kaca bening: yang lewat di belakangnya masih kelihatan, hanya diredupkan dan dilunakkan secukupnya supaya
+   tulisannya terbaca. */
+.nav-bar {
+  --nav-fill: rgb(26 37 80 / 0.46);
+  --nav-select: rgb(255 220 230 / 0.17);
+  --nav-line: rgb(253 241 236 / 0.34);
+  --nav-halo: 0 0 3px rgb(19 27 63 / 0.7), 0 0 10px rgb(19 27 63 / 0.75);
+  --lg-fg: var(--chalk);
+  --lg-glass-fill: var(--nav-fill);
+  --lg-glass-blur: 4px;
+  --lg-brightness: 0.72;
+  --lg-shadow: 0 10px 28px rgb(8 12 36 / 0.22), 0 1px 3px rgb(8 12 36 / 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 8px 8px 8px 26px;
+  border-radius: 999px;
+  color: var(--lg-fg);
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: var(--nav-halo);
+  pointer-events: auto;
+  transition:
+    color 0.3s,
+    width var(--nav-ease),
+    padding var(--nav-ease);
+}
+.is-scrolled .nav-bar {
+  width: min(960px, 100% - 172px);
+  padding: 5px 5px 5px 22px;
+}
+/* Kaca di dalamnya tidak memburamkan lagi yang sudah buram. */
+.nav-bar .lg-glass {
+  --lg-glass-blur: 0px;
+}
+.nav-bar :focus-visible {
+  outline-offset: -3px;
+  border-radius: 999px;
+}
+.nav-home,
+.menu-toggle {
+  /* Di atas menu layar penuhnya. */
+  position: relative;
+  z-index: 2;
+}
+.nav-home {
+  /* Bidang sentuhnya 44px tanpa meninggikan kapsulnya. */
+  margin: -11px -10px;
+  padding: 11px 10px;
+  font: 400 24px/1 var(--display);
+  text-decoration: none;
+  transition: font-size var(--nav-ease);
+}
+.is-scrolled .nav-home {
+  font-size: 21px;
+}
+.main-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lg-track.nav-track {
+  --lg-track-active: var(--lg-fg);
+  --lg-tab-selection: var(--nav-select);
+  --lg-item-h: 44px;
+  --lg-item-w: 0px;
+  --lg-pad: 0px;
+  margin-inline: auto;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.nav-track .lg-track__glass {
+  display: none;
+}
+.nav-track .lg-track__item {
+  padding-inline: 18px;
+  text-shadow: inherit;
+  transition: height var(--nav-ease);
+}
+.nav-track .lg-track__select {
+  transition: background-color 0.3s;
+}
+/* Selama diangkat, tulisannya dilukis lewat background-clip. Bayangan akan mengotorinya. */
+.nav-track[data-lifted] .lg-nav__label {
+  text-shadow: none;
+}
+.lg-track.nav-track.is-away {
+  --lg-tab-selection: transparent;
+}
+.is-scrolled .lg-track.nav-track {
+  --lg-item-h: 40px;
+}
+/* Tautan biasa: isi menu di layar sempit, dan seluruh navigasinya tanpa JavaScript. */
+.nav-links {
+  display: none;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+.nav-cv {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding-inline: 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--nav-line);
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    height var(--nav-ease),
+    padding var(--nav-ease);
+}
+.is-scrolled .nav-cv {
+  height: 40px;
+  padding-inline: 16px;
+}
+@media (hover: hover) {
+  .nav-cv:hover {
+    background: var(--nav-select);
+  }
+}
+
+/* Tombol CV (components/cv-button.tsx). Di dalamnya duduk selembar CV kecil berwajah: sesekali berkedip dan
+   melompat, mengangkat tangan waktu disorot, dan terjun berpayung waktu diklik. */
+.cv-seat {
+  position: relative;
+  flex: none;
+  width: 22px;
+  margin-inline: -4px 2px;
+}
+.cv-seat svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cv-buddy,
+.cv-buddy svg {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.cv-buddy.is-sent {
+  animation: cv-back 3s both;
+}
+.is-lively .cv-buddy svg {
+  animation: cv-fidget 5s 1s infinite;
+}
+/* Garisnya terbaca di langit malam maupun di atas Bulan yang putih. */
+.cv-line,
+.cv-limb {
+  stroke: #ea7fa6;
+}
+.cv-limb {
+  stroke-width: 1.8;
+}
+.cv-paper {
+  fill: #fffaf7;
+  stroke: #ea7fa6;
+}
+.cv-fold,
+.cv-canopy {
+  fill: var(--rose);
+}
+.cv-gore {
+  fill: var(--bougainvillea);
+}
+.cv-eyes {
+  fill: var(--ink);
+  transform-origin: 24px 51px;
+}
+.is-lively .cv-buddy .cv-eyes {
+  animation: cv-blink 2.5s 1s infinite;
+}
+.cv-blush {
+  stroke: #ff9dbd;
+  stroke-width: 1.6;
+}
+.cv-gasp {
+  fill: var(--ink);
+}
+.cv-smile {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+}
+.cv-buddy .cv-gasp {
+  display: none;
+}
+/* Selama duduk tangannya turun. */
+.cv-buddy .cv-arms {
+  transform: scaleY(-0.8);
+  transform-origin: 24px 49px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+@media (hover: hover) {
+  .nav-cv:hover .cv-arms {
+    transform: none;
+  }
+  .is-lively:hover .cv-buddy svg {
+    animation: cv-cheer 0.6s 2;
+  }
+}
+
+.cv-sign {
+  display: inline-grid;
+  place-items: center;
+}
+.cv-sign > * {
+  grid-area: 1 / 1;
+}
+.cv-heart {
+  width: 15px;
+  fill: #ff86ae;
+  opacity: 0;
+}
+.cv-sign.is-sent .arrow {
+  animation: cv-arrow 2.4s both;
+}
+.cv-sign.is-sent .cv-heart {
+  animation: cv-heart 2.4s both;
+}
+
+/* Kertasnya mulai tepat di tempat duduknya: 61px adalah letak tengah kertas di gambarnya. */
+.cv-drop {
+  position: absolute;
+  top: calc(50% - 61px);
+  left: calc(50% - 29px);
+  width: 58px;
+  transform-origin: 50% 61px;
+  pointer-events: none;
+  animation: cv-fall 3.4s both;
+}
+.cv-drop svg {
+  transform-origin: 50% 0;
+  animation: cv-sway 2.6s 0.8s ease-in-out both;
+}
+.cv-chute {
+  transform-origin: 24px 40px;
+  animation: cv-open 0.5s 0.62s cubic-bezier(0.34, 1.7, 0.5, 1) both;
+}
+.cv-drop .cv-eyes {
+  animation: cv-blink 1.1s 1.3s 2 both;
+}
+.cv-drop .cv-gasp {
+  animation: cv-gone 0.01s 0.84s both;
+}
+.cv-drop .cv-smile {
+  animation: cv-gone 0.01s 0.84s reverse both;
+}
+
+@keyframes cv-fidget {
+  0%,
+  50%,
+  78%,
+  100% {
+    transform: none;
+  }
+  54% {
+    transform: scale(1.14, 0.8);
+  }
+  60% {
+    transform: translateY(-9px) scale(0.94, 1.08) rotate(-8deg);
+  }
+  65% {
+    transform: scale(1.12, 0.84);
+  }
+  70% {
+    transform: translateY(-5px) rotate(7deg);
+  }
+  74% {
+    transform: scale(1.06, 0.92);
+  }
+}
+@keyframes cv-cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.12, 0.84);
+  }
+  55% {
+    transform: translateY(-8px) scale(0.95, 1.07) rotate(8deg);
+  }
+  82% {
+    transform: scale(1.08, 0.9);
+  }
+}
+/* Tempat duduknya kosong selama ia terjun, lalu muncul lagi dari bawah. */
+@keyframes cv-back {
+  0%,
+  84% {
+    transform: scale(0);
+  }
+  93% {
+    transform: scale(0.9, 1.2);
+  }
+  97% {
+    transform: scale(1.08, 0.92);
+  }
+}
+@keyframes cv-arrow {
+  12% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  13%,
+  80% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+@keyframes cv-heart {
+  0%,
+  10% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  28%,
+  44%,
+  60% {
+    transform: none;
+    opacity: 1;
+  }
+  36%,
+  52% {
+    transform: scale(1.18);
+  }
+  74%,
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes cv-fall {
+  0% {
+    transform: scale(0.84);
+    animation-timing-function: ease-out;
+  }
+  8% {
+    transform: translateY(-15px) scale(0.88);
+    animation-timing-function: ease-in;
+  }
+  21% {
+    transform: translate(calc(var(--side) * 0.4), 112px);
+    animation-timing-function: ease-out;
+  }
+  27% {
+    transform: translate(calc(var(--side) * 0.7), 102px);
+    animation-timing-function: ease-in-out;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--side), 250px);
+    opacity: 0;
+  }
+}
+@keyframes cv-open {
+  from {
+    transform: scale(0.16, 0.5);
+    opacity: 0;
+  }
+}
+@keyframes cv-sway {
+  18% {
+    transform: translateX(-9px) rotate(9deg);
+  }
+  42% {
+    transform: translateX(10px) rotate(-9deg);
+  }
+  66% {
+    transform: translateX(-7px) rotate(6deg);
+  }
+  88% {
+    transform: translateX(4px) rotate(-3deg);
+  }
+}
+@keyframes cv-blink {
+  40%,
+  56% {
+    transform: none;
+  }
+  48% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes cv-gone {
+  to {
+    opacity: 0;
+  }
+}
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s;
+}
+.menu-toggle[aria-expanded="true"] {
+  span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  span:nth-child(2) {
+    opacity: 0;
+  }
+  span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+/* Di atas permukaan Bulan dan fajar, kacanya ikut terang dan tulisannya jadi gelap. */
+.nav-bar[data-light] {
+  --nav-fill: rgb(255 250 247 / 0.5);
+  --nav-select: rgb(207 31 99 / 0.13);
+  --nav-line: rgb(29 33 73 / 0.3);
+  --nav-halo: 0 0 3px rgb(255 250 247 / 0.8), 0 0 10px rgb(255 250 247 / 0.85);
+  --lg-fg: var(--ink);
+  --lg-fill: rgb(255 255 255 / 0.9);
+  --lg-ring: var(--bougainvillea);
+  --lg-brightness: 1.04;
+  --lg-shadow: 0 12px 34px rgb(72 40 84 / 0.24), 0 1px 3px rgb(72 40 84 / 0.14);
+}
+.nav-bar[data-light] :focus-visible {
+  outline-color: var(--bougainvillea);
+}
+
+@media (max-width: 1100px) {
+  .is-scrolled .nav-bar {
+    width: calc(100% - 112px);
+  }
+  .nav-bar {
+    gap: 16px;
+  }
+  .nav-track .lg-track__item {
+    padding-inline: 14px;
+  }
+}
+/* Sama dengan NARROW di components/site-header.tsx. */
+@media (max-width: 900px) {
+  .nav-cv,
+  .lg-track.nav-track {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  /* Membuka dari tombol menunya sampai menutup seluruh layar. */
+  .main-nav {
+    --eye: calc(100% - var(--gutter) - 30px) 51px;
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    background: rgb(19 27 63 / 0.97);
+    clip-path: circle(0% at var(--eye));
+    visibility: hidden;
+    touch-action: pinch-zoom;
+    transition:
+      clip-path var(--nav-ease),
+      visibility 0s 0.6s;
+  }
+  .main-nav.is-open {
+    clip-path: circle(150% at var(--eye));
+    visibility: visible;
+    transition: clip-path var(--nav-ease);
+  }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-link {
+    color: var(--chalk-soft);
+    font-size: 24px;
+  }
+  .nav-link[aria-current] {
+    color: var(--chalk);
+  }
+}
+@media (scripting: none) {
+  .site-header {
+    position: absolute;
+  }
+  .lg-track.nav-track,
+  .menu-toggle {
+    display: none;
+  }
+  .nav-links {
+    display: flex;
+    margin-inline: auto;
+  }
+}
+@media (scripting: none) and (max-width: 900px) {
+  .nav-bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    border-radius: 28px;
+  }
+  .main-nav {
+    position: static;
+    flex: 0 0 100%;
+    background: none;
+    clip-path: none;
+    visibility: visible;
+  }
+  .nav-links {
+    flex-flow: row wrap;
+    gap: 0;
+  }
+  .nav-link {
+    padding: 0 10px;
+    color: inherit;
+    font-size: 16px;
+  }
+  main .hero {
+    --sky: 190px;
+  }
+}
+
+/* Jeda dan putar gerak, di pojok yang tidak ditempati isi. Badannya padat, jadi terbaca di atas langit malam
+   maupun permukaan Bulan. */
+.motion-toggle {
+  /* Di tengah tepi halaman, supaya tidak menutupi tulisan. */
+  --inset: max(8px, (var(--gutter) - 44px) / 2);
+  position: fixed;
+  z-index: 19;
+  right: max(var(--inset), env(safe-area-inset-right));
+  bottom: max(var(--inset), env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(253 241 236 / 0.4);
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--chalk);
+  transition: background-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .motion-toggle:hover {
+    background: #3b4684;
+  }
+}
+/* Garis fokusnya diapit warna malam, supaya tetap terlihat di bagian yang terang. */
+.motion-toggle:focus-visible {
+  outline-offset: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px var(--night);
+}
+.motion-toggle svg {
+  width: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hero: Bima Sakti di atas Tangerang. Langitnya lebih tinggi dari hero, ekornya mengalir ke Proyek. */
+
+.hero {
+  /* Sebesar mungkin tanpa menyentuh tangan Annisa. */
+  --name: min(14.4vw, 27svh, 215px);
+  --sky: clamp(96px, 14svh, 144px);
+  --figure: min(74svh, 690px, 48vw);
+  --lift: clamp(16px, 5svh, 52px);
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(var(--night-deep), var(--night-soft));
+}
+.hero-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  width: min(var(--page), 100% - 2 * var(--gutter));
+  min-height: min(100svh, 960px, 66vw);
+  margin-inline: auto;
+  padding-top: var(--sky);
+}
+.hero-name {
+  grid-area: 1 / 1 / 2 / 3;
+  font: 200 var(--name) / 0.92 var(--display);
+  letter-spacing: -0.02em;
+}
+/* Selebar tulisannya, supaya langit di kanannya tetap menanggapi kursor. */
+.hero-name span {
+  display: block;
+  width: fit-content;
+}
+.hero-name span + span {
+  margin-left: 0.36em;
+}
+/* Hurufnya sudah jadi benda tiga dimensi di kanvas langit (lib/letters.ts), tepat di tempat tulisan ini. */
+:is(.hero-name, .journey h3)[data-live] {
+  color: transparent;
+  text-shadow: none;
+}
+.hero-figure {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: end;
+  height: var(--figure);
+  margin-bottom: var(--lift);
+  pointer-events: none;
+}
+.hero-float {
+  height: 100%;
+  transform-origin: 48% 38%;
+  will-change: transform;
+}
+/* Dipotong longgar mengikuti siluetnya, supaya sudut fotonya yang kosong tidak menghalangi langit dari kursor. */
+.hero-figure img {
+  width: auto;
+  height: 100%;
+  clip-path: polygon(
+    39% 0%, 47% 10%, 54% 20%, 63% 30%, 74% 40%, 79% 50%, 90% 60%, 99% 70%, 100% 80%, 100% 90%, 57% 100%,
+    31% 100%, 31% 90%, 32% 80%, 28% 70%, 0% 60%, 0% 40%, 9% 30%, 9% 20%, 10% 10%, 18% 0%
+  );
+  pointer-events: auto;
+}
+.hero-copy {
+  grid-area: 2 / 1 / 3 / 2;
+  align-self: end;
+  width: fit-content;
+  padding: clamp(20px, 5svh, 48px) 0 clamp(32px, 8svh, 80px);
+}
+.hero-copy > p {
+  max-width: clamp(300px, var(--name) * 2, 460px);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.hero-actions .lg-button {
+  --lg-glass-fill: rgb(253 224 232 / 0.13);
+  border-radius: 999px;
+  color: var(--rose);
+  transition:
+    background-color 0.26s,
+    color 0.3s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s;
+}
+.lg-button.hero-button {
+  --lg-h: 52px;
+  padding-inline: 28px;
+  letter-spacing: 0;
+}
+.hero-button .lg-button__label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.hero-actions .is-main {
+  --lg-glass-fill: var(--bougainvillea);
+  background-image: linear-gradient(120deg, var(--bougainvillea-dark), var(--bougainvillea) 55%, #d92c6e);
+  color: #fff;
+}
+.hero-socials {
+  display: flex;
+  gap: 10px;
+  margin-left: 10px;
+}
+/* Di sini ikonnya bisa turun ke baris sendiri, jadi rata dengan tombol di atasnya. */
+@media (max-width: 1100px) {
+  .hero-socials {
+    margin-left: 0;
+  }
+}
+.hero-socials .lg-button__icon {
+  width: 19px;
+  height: 19px;
+}
+@media (hover: hover) {
+  .hero-actions .lg-button:hover {
+    transform: translateY(-3px);
+  }
+  .hero-actions .lg-button:not(.is-main):hover {
+    color: var(--chalk);
+  }
+  .hero-actions .is-main:hover {
+    box-shadow: 0 14px 34px rgb(207 31 99 / 0.42);
+  }
+}
+
+/* Gerak masuk: nama naik, figurnya melayang masuk. Sesudah pembuka namanya tidak perlu naik, karena hurufnya
+   langsung timbul satu per satu di langit, dan figurnya menunggu sampai pembukanya menyingkir. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-intro]) .hero-name span {
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  html:not([data-intro]) .hero-name span + span {
+    animation-delay: 0.1s;
+  }
+  .hero-figure {
+    animation: leap 1.2s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+[data-intro="leave"] .hero-figure {
+  animation-delay: 0.7s;
+}
+:is([data-intro="wait"], [data-intro="go"]) .hero-figure {
+  animation: none;
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.3em);
+    opacity: 0;
+  }
+}
+@keyframes leap {
+  from {
+    transform: translate(-34px, 56px) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+/* Pembuka (components/intro.tsx): Bima Sakti dari luar. Tampil selama <html> membawa `data-intro`: "wait" sejak
+   lib/boot.ts, "go" begitu gambar galaksinya siap, "leave" waktu lib/intro.ts menukikkan kameranya, lalu "done".
+   Hanya `transform` dan `opacity` yang bergerak, supaya tetap mulus selama jalur utamanya sibuk. */
+
+.intro {
+  display: none;
+}
+:is([data-intro="wait"], [data-intro="go"]) {
+  overflow: hidden;
+  /* Tempat batang gulirnya disisakan, supaya halamannya tidak bergeser waktu ia kembali. */
+  scrollbar-gutter: stable;
+  background: var(--night-deep);
+}
+[data-intro]:not([data-intro="done"]) .intro {
+  --disc: min(max(86vw, 76svh), 146svh);
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--night-deep);
+  perspective: 1100px;
+  touch-action: none;
+  user-select: none;
+}
+/* Yang tertutup rapat tidak digambar browser sama sekali. Sedikit tembus pandang begitu langitnya siap, supaya
+   gambar pertamanya, yang berat, jatuh waktu galaksinya sudah hampir diam dan bukan di tengah tukikannya. */
+[data-intro="go"][data-sky] .intro {
+  opacity: 0.999;
+}
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  background: var(--stars) 50% 30% / 1500px;
+  opacity: 0.7;
+}
+.intro-stars + .intro-stars {
+  background-position: 20% 80%;
+  background-size: 2300px;
+}
+.intro-camera,
+.intro-disc {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.intro-disc {
+  inset: calc(50% - var(--disc) / 2) auto auto calc(50% - var(--disc) / 2);
+  width: var(--disc);
+  height: var(--disc);
+  transform: rotateZ(-16deg) rotateX(57deg);
+  transform-style: flat;
+}
+.intro-turn,
+.intro-galaxy,
+.intro-galaxy > span {
+  position: absolute;
+  inset: 0;
+}
+/* Piringan yang lebih kecil menumpuk di atas yang lebih besar. Diam bertumpuk, semuanya jadi satu gambar utuh. */
+.intro-galaxy > span {
+  background: url("/assets/langit/galaksi.webp") center / 100%;
+  -webkit-mask: radial-gradient(
+    closest-side,
+    #000 calc(var(--reach) * 100% - 7%),
+    transparent calc(var(--reach) * 100%)
+  );
+  mask: radial-gradient(closest-side, #000 calc(var(--reach) * 100% - 7%), transparent calc(var(--reach) * 100%));
+}
+.intro-core {
+  position: absolute;
+  inset: calc(50% - var(--disc) * 0.15) auto auto calc(50% - var(--disc) * 0.15);
+  width: calc(var(--disc) * 0.3);
+  height: calc(var(--disc) * 0.3);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 246 238 / 0.95),
+    rgb(253 226 220 / 0.55) 16%,
+    rgb(247 185 203 / 0.24) 38%,
+    rgb(193 124 159 / 0.09) 64%,
+    transparent
+  );
+  animation: intro-ignite 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.intro-meta {
+  position: absolute;
+  inset: auto var(--gutter) clamp(20px, 4.5svh, 40px);
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+}
+.intro-meta > span {
+  overflow: hidden;
+}
+.intro-meta > span > span {
+  display: block;
+  animation: intro-rise 0.8s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Mengurai: tiap piringan melebar dari balik intinya sambil berputar, yang di dalam lebih jauh. Selama "wait"
+   semuanya diam di awal geraknya. */
+.intro-galaxy > span {
+  animation: intro-unwind 2.3s calc(0.05s * (5 - var(--deep))) cubic-bezier(0.16, 0.9, 0.26, 1) backwards;
+}
+.intro-disc {
+  animation: intro-approach 2.6s cubic-bezier(0.16, 0.84, 0.3, 1) backwards;
+}
+/* Kalau pemuatannya lama, galaksinya tetap berputar pelan. */
+.intro-turn {
+  animation: intro-turn 150s linear infinite;
+}
+[data-intro="wait"] :is(.intro-disc, .intro-turn, .intro-galaxy > span) {
+  animation-play-state: paused;
+}
+
+/* Menukik: letak Matahari di gambarnya, 24,85% di bawah pusat, digeser ke tengah layar sementara piringannya
+   rebah sampai terlihat dari samping, seperti Bima Sakti dilihat dari Bumi. */
+[data-intro="leave"] .intro {
+  pointer-events: none;
+  animation: intro-fade 1.3s linear forwards;
+}
+[data-intro="leave"] .intro-camera {
+  transform: translateZ(1010px) rotateZ(62deg) rotateX(20deg);
+  transition: transform 1.3s cubic-bezier(0.5, 0, 0.6, 1);
+}
+[data-intro="leave"] .intro-galaxy {
+  transform: translateY(-24.85%);
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.4, 1);
+}
+[data-intro="leave"] .intro-core {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+[data-intro="leave"] .intro-meta {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-intro="leave"] .intro-stars {
+  transform: scale(1.7);
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.8, 0.5);
+}
+[data-intro="leave"] .intro-stars + .intro-stars {
+  transform: scale(2.6);
+}
+@keyframes intro-ignite {
+  from {
+    transform: scale(0.02);
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes intro-unwind {
+  from {
+    transform: rotate(calc(-150deg - 34deg * var(--deep))) scale(0.14);
+    /* Bukan nol, karena yang bening penuh belum dilukis browser. */
+    opacity: 0.01;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes intro-approach {
+  from {
+    transform: translateZ(-420px) rotateZ(-34deg) rotateX(26deg);
+  }
+}
+@keyframes intro-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes intro-fade {
+  52% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Proyek: tiap proyek satu planet. */
+
+.work {
+  padding-block: clamp(80px, 11vw, 160px) clamp(56px, 7vw, 104px);
+  overflow-x: clip;
+  background:
+    var(--stars) 50% 0 / 1600px,
+    linear-gradient(var(--night-soft), var(--night));
+}
+/* Di atas ekor Bima Sakti dari hero. */
+.work > .section {
+  position: relative;
+}
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.work-head p {
+  max-width: 470px;
+  margin-top: 18px;
+  color: var(--chalk-soft);
+}
+.work-filter {
+  --lg-navigation-fill: rgb(33 43 92 / 0.62);
+  --lg-segment-selection: rgb(253 224 232 / 0.2);
+  flex: none;
+}
+.work-filter.lg-track {
+  --lg-item-h: 44px;
+  --lg-item-w: 84px;
+  touch-action: pan-y;
+  font-size: 16px;
+  font-weight: 500;
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 84px) clamp(20px, 3vw, 40px);
+}
+.project {
+  position: relative;
+  grid-column: span 5;
+}
+.project:nth-child(4n + 1) {
+  grid-column: 1 / span 6;
+}
+.project:nth-child(4n + 2) {
+  grid-column: 8 / span 5;
+  margin-top: clamp(0px, 9vw, 136px);
+}
+.project:nth-child(4n + 3) {
+  grid-column: 1 / span 5;
+}
+.project:nth-child(4n) {
+  grid-column: 6 / span 7;
+  margin-top: clamp(0px, 7vw, 104px);
+}
+.projects.is-single .project {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(20px, 5vw, 80px);
+  align-items: center;
+  margin-top: 0;
+}
+.planet {
+  position: relative;
+  aspect-ratio: 1;
+}
+/* Gambarnya seluas kanvas hidupnya (ROOM di lib/planet.ts): lebih lebar 16% di tiap sisi, supaya serat
+   dan selendang planetnya tidak terpotong. */
+.planet img {
+  position: absolute;
+  top: 50%;
+  left: -16%;
+  width: 132%;
+  max-width: none;
+  height: auto;
+  translate: 0 -50%;
+}
+/* Cincinnya lebar dan pipih, jadi bidang kosong di atas dan bawahnya dipotong. */
+.project-fathanaya .planet {
+  aspect-ratio: 10 / 7;
+}
+/* Kanvas planet 3D. Lebih luas dari kotaknya, supaya serat dan selendangnya muat. Tempatnya di luar
+   #page: Firefox memantulkan #page ke navbar, dan memantulkan kanvas sebesar ini terlalu berat. */
+.planets {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow-x: clip;
+}
+.planet-live,
+.portrait-ring {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.planet:is([data-live], [data-away]) img {
+  visibility: hidden;
+}
+.project-text {
+  max-width: 500px;
+  padding-top: 18px;
+}
+.project-text h3 {
+  font: 400 clamp(27px, 2.7vw, 38px) / 1.16 var(--display);
+  letter-spacing: -0.01em;
+}
+.project-role {
+  margin-top: 8px;
+  color: var(--rose);
+  font-weight: 500;
+}
+.project-role + p {
+  margin-top: 8px;
+}
+.project-text > .project-role + p {
+  color: var(--chalk-soft);
+}
+.project-open {
+  margin-top: 8px;
+}
+/* Seluruh kartu bisa diklik lewat tombolnya. Planetnya sendiri bisa ditarik untuk diputar. */
+.project-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.project-open,
+.project-open::after,
+.dialog-planet {
+  touch-action: pan-y;
+}
+.project[data-over] .project-open,
+.dialog-planet[data-over] {
+  cursor: grab;
+}
+.project[data-held] .project-open,
+.dialog-planet[data-held] {
+  cursor: grabbing;
+}
+.work-note {
+  margin-top: clamp(40px, 5vw, 64px);
+  color: var(--chalk-soft);
+  font-size: 16px;
+}
+
+/* Dialog proyek */
+
+.project-dialog {
+  width: min(760px, 100% - 32px);
+  max-height: min(860px, 100dvh - 48px);
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 28px;
+  background: var(--pearl);
+  color: var(--ink);
+  color-scheme: light;
+  box-shadow: 0 30px 90px rgb(8 12 36 / 0.6);
+}
+.project-dialog::backdrop {
+  background: rgb(13 18 46 / 0.72);
+}
+.project-dialog :focus-visible {
+  outline-color: var(--bougainvillea);
+}
+.project-dialog .project-role {
+  color: var(--bougainvillea-dark);
+}
+.dialog-planet {
+  position: relative;
+  height: clamp(170px, 32vw, 264px);
+  overflow: hidden;
+  background: var(--night);
+}
+.dialog-planet .planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 108%;
+  translate: -50% -36%;
+}
+.project-dialog.project-fathanaya .planet {
+  translate: -50% -50%;
+}
+.project-dialog.project-tsunami .planet {
+  translate: -52% -57%;
+}
+.dialog-close {
+  position: sticky;
+  z-index: 1;
+  top: 16px;
+  display: block;
+  min-height: 44px;
+  margin: 16px 16px -60px auto;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--pearl);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 2px 12px rgb(8 12 36 / 0.3);
+}
+.dialog-close:hover {
+  background: #fff;
+}
+.dialog-body {
+  padding: clamp(24px, 5vw, 48px);
+}
+.dialog-body h2 {
+  font-size: clamp(30px, 4.6vw, 46px);
+}
+.dialog-body h3 {
+  margin: 30px 0 10px;
+  font: 400 24px/1.2 var(--display);
+}
+.dialog-intro {
+  margin-top: 20px;
+}
+.dialog-body ul {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.dialog-body li::marker {
+  color: var(--bougainvillea);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog[open] {
+    animation: dialog-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+/* Buka dan tutup proyek: planetnya terbang antara kartu dan dialog, sisanya cukup berganti. */
+::view-transition-group(planet) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+::view-transition-image-pair(planet) {
+  animation: crop 0.62s both;
+}
+[data-flight="out"]::view-transition-image-pair(planet) {
+  animation-direction: reverse;
+}
+@keyframes crop {
+  0%,
+  35% {
+    clip-path: inset(0 round 0);
+  }
+  100% {
+    clip-path: var(--planet-crop);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.34s;
+}
+@keyframes dialog-in {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}
+
+/* Tentang: permukaan Bulan. Tepi atasnya potongan lingkaran berjari-jari 110% lebar layar, sama
+   dengan lengkung di gambar reliefnya. */
+
+.about {
+  --limb: 12cqw;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  background: var(--stars) 50% 0 / 1600px var(--night);
+  color: var(--ink);
+}
+.about :focus-visible {
+  outline-color: var(--bougainvillea);
+}
+.about-ground {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 calc(var(--dusk) - 2px);
+  background:
+    radial-gradient(
+        circle 110cqw at 50% 110cqw,
+        var(--pearl) calc(100% - 1px),
+        transparent
+      )
+      0 0 / 100% 14cqw no-repeat,
+    linear-gradient(var(--pearl) 0 0) 0 13.9cqw / 100% 100% no-repeat;
+  clip-path: inset(0);
+}
+.about,
+.about-ground {
+  --dusk: max(42cqw, 300px);
+}
+.about-horizon {
+  width: 100%;
+  height: auto;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 88px) clamp(28px, 6vw, 88px);
+  align-items: center;
+  padding-block: calc(var(--limb) + clamp(40px, 5vw, 80px)) clamp(24px, 3vw, 48px);
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 1;
+}
+/* 0,64 dari lebar kotaknya; cincin di components/moon-portrait.tsx memakai angka yang sama. */
+.portrait-photo {
+  position: absolute;
+  inset: 18%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.portrait-photo img {
+  position: absolute;
+  top: -126%;
+  left: -29%;
+  width: 181%;
+  max-width: none;
+  height: auto;
+}
+/* Relief di sekitar hurufnya diredam, sama seperti bintang di sekitar tulisan lain. */
+.about-text > h2 {
+  text-shadow:
+    0 0 4px var(--pearl),
+    0 0 12px var(--pearl),
+    0 0 24px var(--pearl);
+}
+.about-text > p {
+  max-width: 540px;
+  margin-top: 22px;
+  font-size: 20px;
+}
+.education {
+  display: grid;
+  gap: 12px;
+  margin-top: 34px;
+}
+.education div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+}
+.education dt {
+  color: var(--ink-soft);
+}
+.education dd {
+  font-weight: 500;
+}
+.toolkit {
+  grid-column: 1 / -1;
+}
+.toolkit div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 13fr);
+  gap: 8px 32px;
+  align-items: baseline;
+  padding-block: 22px;
+  border-top: 1px solid rgb(29 33 73 / 0.2);
+}
+.toolkit dt {
+  color: var(--ink-soft);
+}
+.toolkit dd {
+  font: 340 clamp(22px, 2.5vw, 34px) / 1.3 var(--display);
+}
+/* Garis terminator: matahari terbenam di Bulan, bibir kawahnya paling akhir padam. */
+.about-dusk {
+  height: var(--dusk);
+  overflow: hidden;
+  background: linear-gradient(
+    var(--pearl),
+    #f2b8c0 42%,
+    #7d5588 60%,
+    var(--night) 80%
+  );
+}
+.about-dusk img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Perjalanan: pengalaman yang dihubungkan jadi satu rasi. */
+
+.journey {
+  --lane: clamp(72px, 13vw, 188px);
+  --beside: clamp(20px, 3.4vw, 48px);
+  padding-block: clamp(48px, 6vw, 88px) clamp(80px, 10vw, 150px);
+  background:
+    var(--stars) 30% 100% / 1600px,
+    linear-gradient(var(--night), var(--night-deep));
+}
+.journey h2 {
+  max-width: 13em;
+  margin-bottom: clamp(44px, 6vw, 92px);
+}
+.journey-year {
+  --leap: clamp(48px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 11fr);
+  gap: 16px 32px;
+}
+.journey-year + .journey-year {
+  margin-top: var(--leap);
+}
+.journey-year h3 {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  font: 200 clamp(60px, 8.4vw, 124px) / 0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.journey-year li {
+  display: grid;
+  grid-template-columns: var(--lane) minmax(0, 1fr);
+  gap: 0 var(--beside);
+  padding-bottom: 44px;
+}
+.journey-year li:last-child {
+  padding-bottom: 0;
+}
+.journey-lane {
+  position: relative;
+  margin-bottom: -44px;
+}
+.journey-year li:last-child .journey-lane {
+  margin-bottom: calc(-1 * var(--leap));
+}
+.journey-lane svg {
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.journey-lane line {
+  stroke: rgb(253 241 236 / 0.5);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.journey-star {
+  --size: 9px;
+  position: absolute;
+  top: calc(14px - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 5px var(--night);
+}
+/* Bentuk dan warna bintangnya mengikuti jenis pengalamannya. */
+[data-kind="Pekerjaan"] {
+  --tone: var(--chalk);
+}
+[data-kind="Pekerjaan"] .journey-star {
+  --size: 19px;
+}
+[data-kind="Organisasi"] {
+  --tone: var(--rose);
+}
+[data-kind="Organisasi"] .journey-star {
+  --size: 17px;
+  border: 1.5px solid var(--tone);
+  background: radial-gradient(circle, var(--tone) 30%, var(--night) 34%);
+}
+[data-kind="Sertifikat"] {
+  --tone: var(--denim);
+}
+.journey-kind {
+  color: var(--tone);
+  font-weight: 500;
+}
+.journey-year h4 {
+  margin-top: 2px;
+  font: 400 clamp(23px, 2.1vw, 30px) / 1.22 var(--display);
+}
+.journey-place {
+  margin-top: 4px;
+  font-weight: 500;
+}
+.journey-place + p {
+  max-width: 600px;
+  margin-top: 8px;
+  color: var(--chalk-soft);
+}
+/* Manik dan benangnya sudah digambar di kanvas langit. Disapu ke samping, lilitannya terdorong. */
+.constellation[data-live] .journey-lane {
+  touch-action: pan-y;
+}
+.constellation[data-live] .journey-lane > * {
+  visibility: hidden;
+}
+[data-waiting] .journey-lane svg {
+  clip-path: inset(0 -20px 100%);
+  transition: clip-path 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-waiting] [data-seen] .journey-lane svg {
+  clip-path: inset(0 -20px 0);
+}
+
+/* Kontak: bunga Venus di langit yang mulai terang. */
+
+.contact {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    var(--stars) 60% 0 / 1600px,
+    linear-gradient(var(--night-deep), var(--night) 40%);
+}
+/* Di layar lebar fajarnya melebar tanpa ikut meninggi, supaya tidak naik ke belakang tulisan. */
+.contact-dawn {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(450px, 52.2vw, 790px);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(56px, 7vw, 104px) clamp(200px, 29vw, 440px);
+}
+.contact-text > p {
+  margin-top: 20px;
+  font-size: 20px;
+}
+.contact-email {
+  display: inline-block;
+  margin-top: clamp(28px, 3.6vw, 52px);
+  padding-block: 8px;
+  color: var(--rose);
+  font: 300 clamp(25px, 3.1vw, 45px) / 1.2 var(--display);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+.copy-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+.venus-rose {
+  position: relative;
+  aspect-ratio: 1;
+}
+/* Digantikan bunga tiga dimensi di kanvas langit (lib/rose.ts), yang bisa ditarik. */
+.venus-rose[data-live] {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.venus-rose[data-held] {
+  cursor: grabbing;
+}
+.venus-rose[data-live] canvas {
+  visibility: hidden;
+}
+html:not([data-sky]) .when-live {
+  display: none;
+}
+.venus-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.venus-planet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13%;
+  aspect-ratio: 1;
+}
+.venus-earth {
+  width: 15%;
+}
+.venus figcaption {
+  max-width: 400px;
+  margin: 14px auto 0;
+  font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
+}
+/* Baris sendiri. Disambung ke kalimat sebelumnya, Firefox baru menata ulang barisnya satu menit kemudian. */
+.venus .when-live {
+  display: block;
+}
+footer {
+  color: var(--night-deep);
+}
+footer :focus-visible {
+  outline-color: var(--bougainvillea);
+}
+footer > .section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 32px;
+  align-items: baseline;
+  padding-block: 28px 40px;
+}
+.footer-line {
+  font: 400 clamp(21px, 2vw, 27px) / 1.3 var(--display);
+}
+.footer-sky {
+  max-width: 660px;
+  font-size: 16px;
+}
+/* Di tengah kalimat, jadi bantalan sentuhnya tidak mengubah jarak baris. */
+.footer-sky a {
+  padding-block: 11px;
+  text-underline-offset: 4px;
+}
+
+/* Layar kecil */
+
+@media screen and (max-width: 760px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+  body {
+    font-size: 17px;
+  }
+  .nav-bar {
+    padding: 6px 6px 6px 20px;
+  }
+  .is-scrolled .nav-bar {
+    width: calc(100% - 64px);
+    padding: 3px 4px 3px 18px;
+  }
+  .main-nav {
+    --eye: calc(100% - var(--gutter) - 28px) 48px;
+  }
+
+  .hero {
+    --name: 25.6vw;
+    --sky: 86px;
+    --figure: min(105vw, 514px);
+  }
+  .hero-stage {
+    display: block;
+    min-height: 0;
+  }
+  .hero-name span + span {
+    margin-left: 0.14em;
+  }
+  .hero-figure {
+    width: fit-content;
+    margin: 4vw 0 0 auto;
+  }
+  .hero-copy {
+    position: relative;
+    isolation: isolate;
+    width: auto;
+    padding: 30px 0 24px;
+  }
+  .hero-copy > p {
+    max-width: none;
+  }
+  .hero-actions {
+    gap: 14px 12px;
+  }
+  .lg-button.hero-button {
+    padding-inline: 22px;
+  }
+  /* Di ponsel pendek Bima Saktinya lewat di belakang paragraf ini, jadi diredupkan di sekitarnya. */
+  .hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 42px 0 36px;
+    border-radius: 24px;
+    background: rgb(31 41 90 / 0.72);
+    box-shadow: 0 0 36px 36px rgb(31 41 90 / 0.72);
+  }
+  .projects,
+  .projects.is-single .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects .project:nth-child(n) {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .work-filter {
+    width: 100%;
+  }
+  .work-filter.lg-track {
+    --lg-item-w: 0px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portrait {
+    margin-inline: -4%;
+  }
+  .about-text > p {
+    font-size: 18px;
+  }
+  .toolkit div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey-year {
+    --leap: 136px;
+    display: block;
+  }
+  .journey-year + .journey-year {
+    margin-top: 44px;
+  }
+  /* Sejajar dengan tulisannya, jadi garis rasinya lewat di samping angka tahun. */
+  .journey-year h3 {
+    position: static;
+    height: 92px;
+    margin-left: calc(var(--lane) + var(--beside));
+    font-size: 66px;
+    line-height: 1;
+  }
+
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 270px;
+  }
+  /* Lebarnya dijaga, supaya bagian terangnya cukup tinggi untuk seluruh kaki halaman. */
+  .contact-dawn {
+    left: 50%;
+    width: max(310vw, 1530px);
+    height: auto;
+    max-width: none;
+    translate: -50% 0;
+  }
+  footer > .section {
+    grid-template-columns: minmax(0, 1fr);
+    /* Setinggi navbarnya, ditambah jaraknya dari tepi bawah. */
+    padding-bottom: calc(78px + max(14px, env(safe-area-inset-bottom)));
+  }
+  .footer-line {
+    font-size: clamp(18px, 5.4vw, 21px);
+  }
+}
+
+/* Tanpa JavaScript: yang tidak akan tergambar atau tidak akan menjawab klik, beserta keterangannya. */
+@media (scripting: none) {
+  .venus,
+  .work-head p,
+  .work-filter,
+  .project-open,
+  .copy-email {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --lg-fill: var(--night-soft);
+  }
+  .nav-bar {
+    --nav-fill: var(--night);
+  }
+  .nav-bar[data-light] {
+    --nav-fill: var(--pearl);
+  }
+  .nav-bar::before {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Di kertas: susunan layar lebar tanpa langitnya, dan tanpa kendali yang hanya berguna di layar. */
+@media print {
+  @page {
+    margin: 14mm 0;
+  }
+  :root {
+    --gutter: 14mm;
+    color-scheme: light;
+  }
+  body {
+    font-size: 15px;
+  }
+  body,
+  .hero,
+  .work,
+  .about,
+  .journey,
+  .contact {
+    background: none;
+    color: var(--ink);
+  }
+  * {
+    text-shadow: none !important;
+  }
+  .intro {
+    display: none !important;
+  }
+  .scroll-progress,
+  .site-header,
+  .motion-toggle,
+  .sky,
+  .sky-sign,
+  .hero-sky,
+  .hero-actions,
+  .planets,
+  .about-ground,
+  .about-dusk,
+  .venus,
+  .contact-dawn,
+  .work-head p,
+  .work-filter,
+  .footer-sky,
+  body :is(button, [download], [href^="#"]) {
+    display: none;
+  }
+  .work-note,
+  .project-role,
+  .project-text > .project-role + p,
+  .journey-kind,
+  .journey-place + p,
+  .contact-email,
+  :is(.hero-name, .journey h3)[data-live] {
+    color: inherit;
+  }
+
+  .hero-stage {
+    min-height: 0;
+    padding-top: 0;
+  }
+  .work,
+  .journey,
+  .about-grid,
+  .contact-grid {
+    padding-block: 44px 0;
+  }
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects .project {
+    margin-top: 0;
+  }
+  .planet {
+    width: 66%;
+  }
+  .about-text > p,
+  .contact-text > p {
+    font-size: inherit;
+  }
+  footer > .section {
+    padding-block: 32px 0;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .journey {
+    padding-top: 0;
+    break-before: page;
+  }
+  .journey h2 {
+    margin-bottom: 32px;
+  }
+  h2,
+  .hero-stage,
+  .project,
+  .portrait,
+  .education,
+  .toolkit div,
+  .journey-year,
+  .contact {
+    break-inside: avoid;
+  }
+
+  /* Yang di layar digambar kanvas, di kertas kembali ke gambar dan garis biasa. */
+  .planet:is([data-live], [data-away]) img,
+  .constellation[data-live] .journey-lane > * {
+    visibility: visible;
+  }
+  /* Bukan grid dan tanpa margin negatif: Chrome salah membagi keduanya antar halaman. */
+  .journey-year {
+    display: block;
+    position: relative;
+    padding-left: 27%;
+  }
+  .journey-year h3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .journey-lane {
+    --tone: var(--ink);
+    --night: #fff;
+    margin-bottom: 0;
+    print-color-adjust: exact;
+  }
+  .journey-lane svg {
+    height: calc(100% + 44px);
+    clip-path: none !important;
+  }
+  .journey-lane line {
+    stroke: var(--ink);
+  }
+  /* Tiap tahun rasinya sendiri, jadi tidak ada garis yang putus di tepi halaman. */
+  .journey-year li:last-child .journey-lane svg {
+    display: none;
+  }
+  .contact-links [href^="http"]::after {
+    content: ": " attr(href);
+  }
+}
