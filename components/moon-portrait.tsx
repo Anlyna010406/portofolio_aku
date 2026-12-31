@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { GLASS_ROOM, openGlass, type GlassLook } from "@/lib/glass";
 import { ambient, isPlaying, lean, moveSpring, onPlaying, springAt, stirring, wakeUp } from "@/lib/motion";
 import { paintImage } from "@/lib/paint";
-import portrait from "@/public/assets/annisa.jpg";
+import portrait from "@/public/assets/annisa.jpeg";
 
 /** Garis tengah foto dibagi lebar kotaknya. Sama dengan `.portrait-photo` di globals.css. */
 const PHOTO = 0.64;
